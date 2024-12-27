@@ -1,4 +1,4 @@
-### 01. 코드 다운로드
+### 1. 코드 다운로드
 ```
 cd
 git clone https://github.com/SKKUAutoLab/simulation_ws ros2_ws 
@@ -7,7 +7,7 @@ cd ~/ros2_ws
 <br>
 
 
-### 02. 개발 환경 세팅
+### 2. 개발 환경 세팅
 ![image](https://github.com/user-attachments/assets/9ee170a7-4a40-461f-b424-65f85f3d6ad4)  
 ```
 cd ~/ros2_ws
@@ -20,7 +20,7 @@ source ~/.bashrc
 <br>
 
 
-### 03. 패키지 빌드
+### 3. 패키지 빌드
 인터페이스 패키지 빌드
 ```
 cd ~/ros2_ws
@@ -70,7 +70,7 @@ ROS2를 사용하기 위해 터미널을 열 때마다 매번 위의 명령어 �
 
 <br>  
 
-### 04. 확인
+### 4. 확인
 ##### 4.1 가제보 확인
 ```
 gazebo --verbose
