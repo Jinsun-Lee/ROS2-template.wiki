@@ -1,4 +1,4 @@
-### 5.1 초음파 센서 launch 실행 명령어
+# 5.1 초음파 센서 launch 실행 명령어
 <table>
   <tr>
     <td><img src="https://github.com/user-attachments/assets/9d7da3d1-747e-4674-8daa-26e248a9d466" alt="image" /></td>
@@ -15,7 +15,7 @@ sudo killall -9 gazebo gzserver gzclient; ros2 launch simulation_pkg parking_onl
 
 <br>  
 
-### 5.2 군집 주행 launch 실행 명령어
+# 5.2 군집 주행 launch 실행 명령어
 <table>
   <tr>
     <td><img src="https://github.com/user-attachments/assets/d9db1315-1307-45fd-b71f-5f61effb5825" alt="image" /></td>
@@ -44,7 +44,7 @@ alias STOP3='ros2 service call /car3/go std_srvs/srv/SetBool "{data: false}"'
 
 <br>  
 
-### 5.3 자동 채점 launch 실행 명령어
+# 5.3 자동 채점 launch 실행 명령어
 <table>
   <tr>
     <td><img src="https://github.com/user-attachments/assets/b9f32dd3-23c4-4b05-962d-496359622a2e" alt="image" /></td>
@@ -68,7 +68,7 @@ ros2 run simulaton_pkg collision_detector_node
 
 <br>  
 
-### 5.4 강화학습 주차 launch 실행 명령어
+# 5.4 강화학습 주차 launch 실행 명령어
 <table>
   <tr>
     <td><img src="https://github.com/user-attachments/assets/9dc2c41b-d50e-4e62-a3e2-b6e2f24c7fe1" alt="image" /></td>
@@ -89,7 +89,7 @@ tensorboard --logdir ~/Desktop/SAC_log/
 
 <br>  
 
-### 5.5 [예시 코드](https://github.com/Jinsun-Lee/ROS2-template/discussions)
+# 5.5 [예시 코드](https://github.com/Jinsun-Lee/ROS2-template/discussions)
 <table>
   <tr>
     <td><img src="https://github.com/user-attachments/assets/0fbd1130-3e26-4bcf-86b3-e204b4dc01a1" alt="image" /></td>
