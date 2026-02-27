@@ -89,7 +89,7 @@ tensorboard --logdir ~/Desktop/SAC_log/
 
 <br>  
 
-### 5.5 [예시 코드](https://github.com/Jinsun-Lee/ROS2-template/discussions)(추가중정리필요)
+### 5.5 [예시 코드](https://github.com/Jinsun-Lee/ROS2-template/discussions)
 <table>
   <tr>
     <td><img src="https://github.com/user-attachments/assets/0fbd1130-3e26-4bcf-86b3-e204b4dc01a1" alt="image" /></td>
