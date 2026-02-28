@@ -1,9 +1,14 @@
+[⭐⭐⭐⭐⭐Ubuntu 22.04 설치를 선행할 것!!!⭐⭐⭐⭐⭐](https://github.com/Jinsun-Lee/ROS2-template/wiki)
+
+<br>
+
 # 1.1 코드 다운로드
 ```
 cd
 git clone https://github.com/SKKUAutoLab/simulation_ws ros2_ws 
 cd ~/ros2_ws
 ```
+
 <br>
 
 
@@ -18,7 +23,6 @@ source ~/.bashrc
 해당 스크립트로 종속 패키지 설치,모델 파일 복사, bashrc에 설정 추가 등 수행 
 
 <br>
-
 
 # 1.3 패키지 빌드
 인터페이스 패키지 빌드
