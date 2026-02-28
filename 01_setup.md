@@ -1,4 +1,4 @@
-[⭐⭐⭐⭐⭐Ubuntu 22.04 설치를 선행할 것!!!⭐⭐⭐⭐⭐](https://github.com/Jinsun-Lee/ROS2-template/wiki)
+[⭐⭐⭐⭐⭐Ubuntu에서 실행하니 설치를 선행할 것!!!⭐⭐⭐⭐⭐](https://github.com/Jinsun-Lee/ROS2-template/wiki)
 
 <br>
 
