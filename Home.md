@@ -1,36 +1,178 @@
-### 메인
-- ROS 2 기반 자율주행 차량 설계 및 구현 https://github.com/SKKUAutoLab/ros2_autonomous_vehicle_book
-- ROS 2 기반 자율주행 차량 설계 및 구현 (시뮬레이션 환경) https://github.com/SKKUAutoLab/ros2_autonomous_vehicle_simulation
+# 0.1 노트북에 멀티부팅으로 Ubuntu 22.04 설치
+## 0.1.1 Windows에서 설치 공간 확보
+1. 윈도우 검색창에 `하드 디스크 파티션 만들기 및 포맷` 검색
+2. 우분투를 설치할 드라이브를 선택하고 `볼륨 축소` 클릭   
+3. 축소할 공간을 819,200 MiB (약 800GB)로 설정 후 축소 (`크기는 각자 조정`)
+
+<img width="597" height="366" alt="image" src="https://github.com/user-attachments/assets/17a69b44-d4de-4744-aa83-d909ce521971" />
+<img width="597" height="386" alt="image" src="https://github.com/user-attachments/assets/6c7b7204-67cf-451e-ba6b-d0799515d661" />
+
+<br><br>
+
+## 0.1.2 부팅 USB로 Ubuntu 설치
+1. 부팅 USB를 연결하고 PC 전원 종료
+2. 전원을 켜고 계속 `F2(또는 DEL) 연타`하여 BIOS 진입
+3. Boot Device Priority 설정에서 `UEFI: [USB 이름]`을 1순위로 변경 후 저장 및 종료
+4. 부팅 메뉴에서 `Try or Install Ubuntu 선택` -> 오른쪽 Install Ubuntu 클릭
+5. Continue 계속 클릭 -> Install Now -> 시간대 South Korea 설정 후 설치 진행
+6. 설치 완료 후 Restart Now 클릭
+7. 검은 화면에 `Please remove the installation medium...` 메시지가 뜨면 USB를 제거하고 Enter
 
 <br>
 
-- https://github.com/Jinsun-Lee/ros2_humble_install_sh
-- pyc 파일 만들기 https://github.com/Jinsun-Lee/ros2_convert_pyc_gui
-- 허깅페이스 연동 패키지랑 영상 https://github.com/Jinsun-Lee/ros2_huggingface_pkg
-- https://github.com/Jinsun-Lee/ros2_zenoh_plugin_ros2dds
+## 0.1.3 Ubuntu 22.04 설치 확인
+```
+lsb_release -r    
+```
+
+<br><br>
+
+# 0.2 Ubuntu 환경 설정
+## 0.2.1 네트워크 연결
+1. 우측 상단의 와이파이 아이콘 클릭
+2. 연결할 와이파이 클릭
+3. Address(IP), Netmask, Gateway, DNS 정보를 각각 입력 후 저장
+
+<img width="597" height="309" alt="image" src="https://github.com/user-attachments/assets/aa4169f0-90ab-4059-ae84-59bf4fb8aa1e" />
+<img width="598" height="459" alt="image" src="https://github.com/user-attachments/assets/dbfd8fd5-dc4e-4e90-8c50-317afa3bf8db" />
+
+<br><br>
+
+## 0.2.2 시간 동기화 설정
+우분투에서 시간이 자꾸 달라지면 아래 명령어를 실행    
+젯슨 같은 보드의 경우 클럭과 동기화하는 모듈이 없기 때문에 따로 연결해야 함    
+(시간이 계속 바뀌어서 설정해도 도움 안 된다는 뜻)
+```
+timedatectl set-local-rtc 1 --adjust-system-clock
+```
 
 <br>
 
-- benz 차량 https://github.com/Jinsun-Lee/ros2_benz_amg_sdf
-- 블렌더로 차량 수정하는 영상 https://github.com/Jinsun-Lee/ros2_vehicle_sdf
-- 가제보에 접힌 트랙 불러오는 영상 https://github.com/Jinsun-Lee/ros2_track_sdf
-- 나무 지지대 https://github.com/Jinsun-Lee/ros2_wooden_mount_sdf
+```
+# 시간 동기화 상태 확인 및 NTP 활성화
+date
+sudo timedatectl set-ntp true
+timedatectl
+```
+```
+# UDP 123 차단 시 우회 동기화 방법
+# 핫스팟으로 연결 후 아래 명령어 실행해서 System clock synchronized: yes 인지 확인
+sudo ntpdate pool.ntp.org
+timedatectl
+```
+```
+# 하드웨어 시계 반영(젯슨은 도움 안 돼)
+sudo hwclock -w
+```
 
 <br>
 
-### 관련 프로젝트 레포
-- (구버전) ROS2 실습 가이드: 자동차 개조부터 파이썬으로 자율주행까지 https://github.com/SKKUAutoLab/autolab_kingocar 
-- 2023년 성균관대학교 동계 ROS2 기반 자율주행 SW 종합설계 교육 https://github.com/SKKUAutoLab/ROS2-Based-Autonomous-Driving-SW-Camp
-- 2024년 제2회 성균관대학교 자율주행 SW 경진대회 https://github.com/SKKUAutoLab/SKKU_FutureCar_AutoDriving_SW_Competition
-- 2024년 제3회 미래형자동차 자율주행 SW 경진대회(전국대회) https://github.com/SKKUAutoLab/FutureCar_AutoDriving_SW_Competition
-- 2024년 H-Mobility Class 자율주행 심화과정 https://github.com/SKKUAutoLab/H-Mobility-Autonomous-Advanced-Course
+## 0.2.3 필수 소프트웨어 설치
+```
+# 비밀번호 설정
+sudo passwd root
+```
+```
+# 업데이트
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y wget curl gnupg
+```
+```
+# Chrome
+wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | sudo apt-key add -
+echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list > /dev/null
+sudo apt update && sudo apt install -y google-chrome-stable
+```
+```
+# VS Code
+wget -O- https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor | sudo tee /usr/share/keyrings/vscode.gpg
+echo deb [arch=amd64 signed-by=/usr/share/keyrings/vscode.gpg] https://packages.microsoft.com/repos/vscode stable main | sudo tee /etc/apt/sources.list.d/vscode.list
+sudo apt update && sudo apt install code
+```
 
 <br>
 
-- ⭐robotics_python https://github.com/Jinsun-Lee/robotics_python
-- https://github.com/Jinsun-Lee/ros2_ws
-- ⭐https://github.com/Jinsun-Lee/simulation_ws
-- zonal 아키텍처 https://github.com/Jinsun-Lee/ros2_zonal_ws
-- ⭐카메라 프레임 전송받아서 DDS로 Publish https://github.com/SKKUAutoLab/AutoLab-SDV-ZCU
-- ⭐하위 ECU 파트(르네사스) https://github.com/SKKUAutoLab/AutoLab-SDV-ECU
-- 3회 전국대회 대상 https://github.com/Jinsun-Lee/ros2_race_bingbong
+## 0.2.4 기타 설정(선택)
+```
+# 한글 입력기
+sudo apt update
+sudo apt install -y ibus-hangul
+```
+```
+# Github Desktop
+wget -O /tmp/github-desktop.deb https://github.com/shiftkey/desktop/releases/download/release-3.4.9-linux1/GitHubDesktop-linux-amd64-3.4.9-linux1.deb
+sudo apt install -y /tmp/github-desktop.deb
+```
+```
+# Discord -> https://discord.com/download 에서 파일 다운로드
+cd Downloads/
+sudo dpkg -i discord-
+```
+```
+# Mattermost
+curl -fsSL https://deb.packages.mattermost.com/setup-repo.sh | sudo bash
+sudo apt install -y mattermost-desktop
+```
+
+<br>
+
+```
+# 폴더 숨기기
+cat > ~/.hidden << 'EOF'
+Downloads
+Pictures
+Templates
+Documents
+Music
+Public
+Videos
+snap
+Desktop
+EOF
+```
+````
+# XDG 기본 폴더를 “비활성화”해서 사이드바에서 숨기기
+```
+sudo gedit ~/.config/user-dirs.dirs
+```
+```
+XDG_TEMPLATES_DIR=""
+XDG_PUBLICSHARE_DIR=""
+XDG_DOCUMENTS_DIR=""
+XDG_MUSIC_DIR=""
+```
+```
+xdg-user-dirs-update
+nautilus -q
+```
+로그아웃하고 다시 로그인
+````
+
+<br><br>
+
+# 0.3 ROS 2 Humble 설치
+## 0.3.1 설치 스크립트 다운로드
+```
+curl -L -O https://github.com/Jinsun-Lee/ros2_humble_install_sh/raw/main/run.sh
+```
+
+<br>
+
+## 0.3.2 설치 스크립트 실행
+```
+sh run.sh
+```
+
+<br>
+
+## 0.3.3 ROS 2 Humble 설치 확인
+새 터미널을 열고 아래 명령어를 입력했을 때 Hello World가 출력되어야 함 
+```
+source ~/.bashrc
+ros2 run demo_nodes_cpp talker
+```
+
+<br>
+
+<img width="632" height="190" alt="image" src="https://github.com/user-attachments/assets/d918a79b-1782-4036-97c1-cf1e5ecbe76e" />
+<img width="632" height="417" alt="image" src="https://github.com/user-attachments/assets/0a69b31f-00a7-467c-817e-9e5a57c59d95" />
