@@ -89,10 +89,6 @@ wget -O- https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor 
 echo deb [arch=amd64 signed-by=/usr/share/keyrings/vscode.gpg] https://packages.microsoft.com/repos/vscode stable main | sudo tee /etc/apt/sources.list.d/vscode.list
 sudo apt update && sudo apt install code
 ```
-
-<br>
-
-## 0.2.4 기타 설정(선택)
 ```
 # 한글 입력기
 sudo apt update
@@ -103,50 +99,6 @@ sudo apt install -y ibus-hangul
 wget -O /tmp/github-desktop.deb https://github.com/shiftkey/desktop/releases/download/release-3.4.9-linux1/GitHubDesktop-linux-amd64-3.4.9-linux1.deb
 sudo apt install -y /tmp/github-desktop.deb
 ```
-```
-# Discord -> https://discord.com/download 에서 파일 다운로드
-cd Downloads/
-sudo dpkg -i discord-
-```
-```
-# Mattermost
-curl -fsSL https://deb.packages.mattermost.com/setup-repo.sh | sudo bash
-sudo apt install -y mattermost-desktop
-```
-
-<br>
-
-```
-# 폴더 숨기기
-cat > ~/.hidden << 'EOF'
-Downloads
-Pictures
-Templates
-Documents
-Music
-Public
-Videos
-snap
-Desktop
-EOF
-```
-````
-# XDG 기본 폴더를 “비활성화”해서 사이드바에서 숨기기
-```
-sudo gedit ~/.config/user-dirs.dirs
-```
-```
-XDG_TEMPLATES_DIR=""
-XDG_PUBLICSHARE_DIR=""
-XDG_DOCUMENTS_DIR=""
-XDG_MUSIC_DIR=""
-```
-```
-xdg-user-dirs-update
-nautilus -q
-```
-로그아웃하고 다시 로그인
-````
 
 <br><br>
 
@@ -176,3 +128,81 @@ ros2 run demo_nodes_cpp talker
 
 <img width="632" height="190" alt="image" src="https://github.com/user-attachments/assets/d918a79b-1782-4036-97c1-cf1e5ecbe76e" />
 <img width="632" height="417" alt="image" src="https://github.com/user-attachments/assets/0a69b31f-00a7-467c-817e-9e5a57c59d95" />
+
+<br><br><br>
+
+# 0.4 기타 설정(선택)
+## 0.4.1 GPU 설치
+```
+sudo apt update && sudo apt upgrade -y
+ubuntu-drivers devices
+```
+recommended가 표시된 버전을 설치
+```
+sudo apt install nvidia-driver-
+sudo reboot
+```
+
+<br>
+
+PyTorch 설치(CUDA 12.8 대응)
+```
+sudo apt install python3 python3-pip
+pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+GPU_TEST
+```
+
+<img width="561" height="86" alt="image" src="https://github.com/user-attachments/assets/707e76b9-99d3-462d-ae0f-891355dee252" />
+
+
+<br>
+
+## 0.4.2 폴더 숨기기
+```
+cat > ~/.hidden << 'EOF'
+Downloads
+Pictures
+Templates
+Documents
+Music
+Public
+Videos
+snap
+Desktop
+EOF
+```
+
+<br>
+
+## 0.4.3 기본 폴더 사이드바에서 숨기기
+```
+sudo gedit ~/.config/user-dirs.dirs
+```
+```
+XDG_TEMPLATES_DIR=""
+XDG_PUBLICSHARE_DIR=""
+XDG_DOCUMENTS_DIR=""
+XDG_MUSIC_DIR=""
+```
+```
+xdg-user-dirs-update
+nautilus -q
+```
+로그아웃하고 다시 로그인
+
+<br>
+
+## 0.4.4 Discord 
+https://discord.com/download 에서 파일 다운로드
+```
+cd Downloads/
+sudo dpkg -i discord-
+```
+
+<br>
+
+## 0.4.5 Mattermost
+```
+curl -fsSL https://deb.packages.mattermost.com/setup-repo.sh | sudo bash
+sudo apt install -y mattermost-desktop
+```
