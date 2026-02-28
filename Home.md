@@ -142,9 +142,6 @@ recommended가 표시된 버전을 설치
 sudo apt install nvidia-driver-
 sudo reboot
 ```
-
-<br>
-
 PyTorch 설치(CUDA 12.8 대응)
 ```
 sudo apt install python3 python3-pip
@@ -155,7 +152,7 @@ GPU_TEST
 <img width="561" height="86" alt="image" src="https://github.com/user-attachments/assets/707e76b9-99d3-462d-ae0f-891355dee252" />
 
 
-<br>
+<br><br>
 
 ## 0.4.2 폴더 숨기기
 ```
