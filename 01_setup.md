@@ -5,7 +5,7 @@
 # 1.1 코드 다운로드
 ```
 cd
-git clone https://github.com/SKKUAutoLab/simulation_ws ros2_ws 
+git clone https://github.com/SKKUAutoLab/H-Mobility-Autonomous-Advanced-Course-Simulation.git ros2_ws 
 cd ~/ros2_ws
 ```
 
