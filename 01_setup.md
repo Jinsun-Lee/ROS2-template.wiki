@@ -6,6 +6,9 @@
 
 설치 스크립트 다운로드
 ```
+sudo apt install -y wget curl gnupg
+```
+```
 curl -L -O https://github.com/Jinsun-Lee/ros2_humble_install_sh/raw/main/run.sh
 ```
 
