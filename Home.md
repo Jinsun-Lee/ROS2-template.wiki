@@ -110,7 +110,7 @@ sudo apt update && sudo apt install code
 
 <br>
 
-**Discord **    
+**Discord**    
 https://discord.com/download 에서 파일 다운로드
 ```
 cd Downloads/
@@ -190,17 +190,16 @@ xdg-mime default code.desktop application/json
 <br>
 
 **듀얼 부팅 순서 설정 방법**
+GRUB_DEFAULT="Windows Boot Manager"로 바뀌었는지 확인하고 update할 것
 ````
 sudo sed -i 's|^GRUB_DEFAULT=.*|GRUB_DEFAULT="'"$(grep "menuentry 'Windows" /boot/grub/grub.cfg | cut -d"'" -f2)"'"|' /etc/default/grub 
 head -n 12 /etc/default/grub
 ````
-
-GRUB_DEFAULT="Windows Boot Manager"로 바뀌었는지 확인   
-<img width="1243" height="837" alt="image" src="https://github.com/user-attachments/assets/96da3196-833e-4e72-99c6-ad6e18953750" />
-
 ````
 sudo update-grub
 ````
+
+<img width="1243" height="837" alt="image" src="https://github.com/user-attachments/assets/96da3196-833e-4e72-99c6-ad6e18953750" />
 
 <br>
 
