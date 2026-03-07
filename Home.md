@@ -22,13 +22,6 @@
 6. 설치 완료 후 Restart Now 클릭
 7. 검은 화면에 `Please remove the installation medium...` 메시지가 뜨면 USB를 제거하고 Enter
 
-<br>
-
-## 0.1.3 Ubuntu 22.04 설치 확인
-```
-lsb_release -r    
-```
-
 <br><br>
 
 # 0.2 Ubuntu 환경 설정
@@ -42,34 +35,21 @@ lsb_release -r
 
 <br><br>
 
-## 0.2.2 시간 동기화 설정
-우분투에서 시간이 자꾸 달라지면 아래 명령어를 실행    
-젯슨 같은 보드의 경우 클럭과 동기화하는 모듈이 없기 때문에 따로 연결해야 함    
-(시간이 계속 바뀌어서 설정해도 도움 안 된다는 뜻)
+## 0.2.2 한글 입력기 설치
 ```
-timedatectl set-local-rtc 1 --adjust-system-clock
+sudo apt update
+sudo apt install -y ibus-hangul
 ```
 
 <br>
 
-```
-# 시간 동기화 상태 확인 및 NTP 활성화
-date
-sudo timedatectl set-ntp true
-timedatectl
-```
-```
-# UDP 123 차단 시 우회 동기화 방법
-# 핫스팟으로 연결 후 아래 명령어 실행해서 System clock synchronized: yes 인지 확인
-sudo ntpdate pool.ntp.org
-timedatectl
-```
-```
-# 하드웨어 시계 반영(젯슨은 도움 안 돼)
-sudo hwclock -w
-```
+- **윈도우키 - Settings - Keyboard - Input Sources에서 Korean (Hangul) 추가**
+- **그 외 언어 전부 삭제**
+- **오른쪽 점 3개 - Preferences**
 
-<br>
+<img width="1958" height="1312" alt="image" src="https://github.com/user-attachments/assets/75148367-a173-4654-98a7-c6a3d71d8766" />
+
+<br><br>
 
 ## 0.2.3 필수 소프트웨어 설치
 ```
@@ -92,11 +72,6 @@ sudo apt update && sudo apt install -y google-chrome-stable
 wget -O- https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor | sudo tee /usr/share/keyrings/vscode.gpg
 echo deb [arch=amd64 signed-by=/usr/share/keyrings/vscode.gpg] https://packages.microsoft.com/repos/vscode stable main | sudo tee /etc/apt/sources.list.d/vscode.list
 sudo apt update && sudo apt install code
-```
-```
-# 한글 입력기
-sudo apt update
-sudo apt install -y ibus-hangul
 ```
 ```
 # Github Desktop
@@ -141,20 +116,32 @@ ros2 run demo_nodes_cpp talker
 sudo apt update && sudo apt upgrade -y
 ubuntu-drivers devices
 ```
-recommended가 표시된 버전을 설치
+
+출력 내용 중 recommended가 표시된 버전을 확인(예: 590-open)      
+<img width="1540" height="1162" alt="image" src="https://github.com/user-attachments/assets/287a37f0-70f9-4938-846d-3a04202ddcae" />
+
 ```
-sudo apt install nvidia-driver-
+sudo apt install nvidia-driver-590-open  # 본인의 추천 버전 숫자로 변경
 sudo reboot
 ```
-PyTorch 설치(CUDA 12.8 대응)
+
+<br>
+
+PyTorch 설치 (CUDA 12.8 대응)    
 ```
 sudo apt install python3 python3-pip
 pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
-GPU_TEST
 ```
 
-<img width="561" height="86" alt="image" src="https://github.com/user-attachments/assets/707e76b9-99d3-462d-ae0f-891355dee252" />
+<br>
 
+GPU 설치 확인    
+터미널에 GPU_TEST를 입력했을 때 아래와 같이 출력되면 성공
+```
+python3 -c "import torch; print(f\"CUDA available: {torch.cuda.is_available()}\"); print(f\"GPU name: {torch.cuda.get_device_name(0) if torch.cuda.is_available() else None}\")"
+```
+
+<img width="1221" height="406" alt="image" src="https://github.com/user-attachments/assets/4e9e81a4-7a75-4385-bc0d-c35acf9093b9" />
 
 <br><br>
 
