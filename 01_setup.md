@@ -1,6 +1,7 @@
 
 # 1.0 ROS 2 Humble 설치
 [Ubuntu에서 실행하니 설치를 선행할 것!!!](https://github.com/Jinsun-Lee/ROS2-template/wiki)    
+[아래 내용을 전부 한 번에 실행하고 싶으면 참고](https://github.com/Jinsun-Lee/ROS2-template/issues/33)
 
 <br>
 
