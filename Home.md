@@ -92,7 +92,7 @@ python3 -c "import torch; print(f\"CUDA available: {torch.cuda.is_available()}\"
 <br><br>
 
 ## 0.2.4 기타 설치 
-Chrome
+**Chrome**
 ```
 wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | sudo apt-key add -
 echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list > /dev/null
@@ -101,7 +101,7 @@ sudo apt update && sudo apt install -y google-chrome-stable
 
 <br>
 
-VS Code
+**VS Code**
 ```
 wget -O- https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor | sudo tee /usr/share/keyrings/vscode.gpg
 echo deb [arch=amd64 signed-by=/usr/share/keyrings/vscode.gpg] https://packages.microsoft.com/repos/vscode stable main | sudo tee /etc/apt/sources.list.d/vscode.list
@@ -110,7 +110,7 @@ sudo apt update && sudo apt install code
 
 <br>
 
-Discord 
+**Discord **    
 https://discord.com/download 에서 파일 다운로드
 ```
 cd Downloads/
@@ -119,7 +119,7 @@ sudo dpkg -i discord-
 
 <br>
 
-Github Desktop
+**Github Desktop**
 ```
 wget -O /tmp/github-desktop.deb https://github.com/shiftkey/desktop/releases/download/release-3.4.9-linux1/GitHubDesktop-linux-amd64-3.4.9-linux1.deb
 sudo apt install -y /tmp/github-desktop.deb
@@ -127,7 +127,7 @@ sudo apt install -y /tmp/github-desktop.deb
 
 <br>
 
-Gitlab 계정 저장
+**Gitlab 계정 저장**
 ```
 git config --global credential.helper store
 ```
@@ -139,7 +139,7 @@ git config --global user.email "메일
 <br><br>
 
 ## 0.2.5 환경 설정 
-폴더 숨기기
+**폴더 숨기기**
 ```
 cat > ~/.hidden << 'EOF'
 Downloads
@@ -156,7 +156,7 @@ EOF
 
 <br>
 
-기본 폴더 사이드바에서 숨기기
+**기본 폴더 사이드바에서 숨기기**
 ```
 sudo gedit ~/.config/user-dirs.dirs
 ```
@@ -174,7 +174,7 @@ nautilus -q
 
 <br>
 
-우분투 터미널에서 모든 파일은 vscode로 열기
+**우분투 터미널에서 모든 파일은 vscode로 열기**
 ```
 echo 'export EDITOR="code -w"' >> ~/.bashrc
 echo 'export VISUAL="code -w"' >> ~/.bashrc
@@ -189,7 +189,7 @@ xdg-mime default code.desktop application/json
 
 <br>
 
-듀얼 부팅 순서 설정 방법
+**듀얼 부팅 순서 설정 방법**
 ````
 sudo sed -i 's|^GRUB_DEFAULT=.*|GRUB_DEFAULT="'"$(grep "menuentry 'Windows" /boot/grub/grub.cfg | cut -d"'" -f2)"'"|' /etc/default/grub 
 head -n 12 /etc/default/grub
