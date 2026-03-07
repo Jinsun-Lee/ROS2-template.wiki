@@ -1,6 +1,38 @@
-[⭐⭐⭐⭐⭐Ubuntu에서 실행하니 설치를 선행할 것!!!⭐⭐⭐⭐⭐](https://github.com/Jinsun-Lee/ROS2-template/wiki)
+
+# 1.0 ROS 2 Humble 설치
+[Ubuntu에서 실행하니 설치를 선행할 것!!!](https://github.com/Jinsun-Lee/ROS2-template/wiki)    
 
 <br>
+
+설치 스크립트 다운로드
+```
+curl -L -O https://github.com/Jinsun-Lee/ros2_humble_install_sh/raw/main/run.sh
+```
+
+<br>
+
+설치 스크립트 실행
+```
+sh run.sh
+```
+
+<br>
+
+ROS 2 Humble 설치 확인       
+새 터미널을 열고 아래 명령어를 입력했을 때 Hello World가 출력되어야 함 
+```
+source ~/.bashrc
+ros2 run demo_nodes_cpp talker
+```
+
+<br>
+
+<img width="632" height="190" alt="image" src="https://github.com/user-attachments/assets/d918a79b-1782-4036-97c1-cf1e5ecbe76e" />
+<img width="632" height="417" alt="image" src="https://github.com/user-attachments/assets/0a69b31f-00a7-467c-817e-9e5a57c59d95" />
+
+<br><br>
+
+
 
 # 1.1 코드 다운로드
 ```
@@ -13,7 +45,6 @@ cd ~/ros2_ws
 
 
 # 1.2 개발 환경 세팅
-![image](https://github.com/user-attachments/assets/9ee170a7-4a40-461f-b424-65f85f3d6ad4)  
 ```
 cd ~/ros2_ws
 sh install.sh
