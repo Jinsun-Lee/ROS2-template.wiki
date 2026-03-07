@@ -189,7 +189,7 @@ xdg-mime default code.desktop application/json
 
 <br>
 
-**듀얼 부팅 순서 설정 방법**
+**듀얼 부팅 순서 설정 방법**      
 GRUB_DEFAULT="Windows Boot Manager"로 바뀌었는지 확인하고 update할 것
 ````
 sudo sed -i 's|^GRUB_DEFAULT=.*|GRUB_DEFAULT="'"$(grep "menuentry 'Windows" /boot/grub/grub.cfg | cut -d"'" -f2)"'"|' /etc/default/grub 
